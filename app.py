@@ -37,11 +37,11 @@ def home():
             text=" ".join([p.text for p in d.paragraphs])
         else:
             text=data.decode("utf-8", errors="ignore")
-        clean = " ".join(text.lower().split())
-        found=[s for s in SKILLS if s.lower().replace(" ","") in clean.replace(" ","")]
-        missing=[s for s in SKILLS if s.lower().replace(" ","") not in clean.replace(" ","")]
+        clean = text.lower().replace(" ", "").replace("\n", "")
+        found = [s for s in SKILLS if s.lower().replace(" ", "") in clean]
+        missing = [s for s in SKILLS if s.lower().replace(" ", "") not in clean]
         score=int(len(found)/len(SKILLS)*100)
-        result={"score":score,"found":", ".join(found) or "None","missing":", ".join(missing)}
+        result={"score":score,"found":", ".join(found) or "None","missing":", ".join(missing) or "None - All Found!"}
     return render_template_string(HTML, result=result)
 if __name__=="__main__":
     app.run(debug=True)
