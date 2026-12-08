@@ -39,7 +39,7 @@ def home():
             text=data.decode("utf-8", errors="ignore")
         clean = " ".join(text.lower().split())
         found=[s for s in SKILLS if s.lower().replace(" ","") in clean.replace(" ","")]
-        missing=[s for s in SKILLS if s.lower() not in text.lower()]
+        missing=[s for s in SKILLS if s.lower().replace(" ","") not in clean.replace(" ","")]
         score=int(len(found)/len(SKILLS)*100)
         result={"score":score,"found":", ".join(found) or "None","missing":", ".join(missing)}
     return render_template_string(HTML, result=result)
