@@ -1,4 +1,5 @@
 from flask import Flask, render_template_string, request
+import os
 import io
 try:
     import PyPDF2
@@ -43,5 +44,7 @@ def home():
         score=int(len(found)/len(SKILLS)*100)
         result={"score":score,"found":", ".join(found) or "None","missing":", ".join(missing) or "None - All Found!"}
     return render_template_string(HTML, result=result)
+import os
 if __name__=="__main__":
-    app.run(debug=True)
+    port = int(os.environ.get("PORT", 5000))
+    app.run(host="0.0.0.0", port=port)
